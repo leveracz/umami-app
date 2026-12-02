@@ -15,6 +15,8 @@ zerops:
           cd umami
           npx --yes pnpm@12.3.4 install --frozen-lockfile
           npx --yes pnpm@12.3.4 build
+        - npm ci --prefix retention-runtime --omit=dev --ignore-scripts --no-audit --no-fund
+        - node -e "require('./retention-runtime/node_modules/pg')"
       deployFiles:
         - umami/.next/standalone/~
         - umami/~.next/static/
@@ -23,6 +25,7 @@ zerops:
         - umami/~scripts/
         - umami/~generated/
         - retention.cjs
+        - retention-runtime/
       cache: true
     deploy:
       readinessCheck:

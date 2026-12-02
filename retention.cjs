@@ -1,7 +1,5 @@
 #!/usr/bin/env node
 // Umami v3.5.0 PostgreSQL retention. No application database credentials belong here.
-const { createRequire } = require('node:module');
-
 const policy = { replays: 7, heatmaps: 30, statistics: 180 };
 const jobs = [
   ['session_replay', 'replays'],
@@ -142,9 +140,8 @@ async function main() {
   if (!['apply', 'dry-run'].includes(mode))
     throw new Error('Invalid UMAMI_RETENTION_MODE.');
   if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is missing.');
-  // The official standalone Umami build already includes pg through Prisma's adapter.
-  const adapterRequire = createRequire(require.resolve('@prisma/adapter-pg'));
-  const { Client } = adapterRequire('pg');
+  // Ship this driver separately; Next.js traces do not include external cron scripts.
+  const { Client } = require('./retention-runtime/node_modules/pg');
   const client = new Client({
     connectionString: process.env.DATABASE_URL,
     application_name: 'optikacivice-umami-retention',
