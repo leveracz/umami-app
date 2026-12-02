@@ -11,9 +11,10 @@ zerops:
       buildCommands:
         - git clone --branch $UMAMI_RELEASE_TAG --single-branch https://github.com/umami-software/umami.git
         - |
+          set -eu
           cd umami
-          pnpm install --frozen-lockfile
-          pnpm build
+          npx --yes pnpm@12.3.4 install --frozen-lockfile
+          npx --yes pnpm@12.3.4 build
       deployFiles:
         - umami/.next/standalone/~
         - umami/~.next/static/
